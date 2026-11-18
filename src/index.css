@@ -2,8 +2,12 @@
 body { font-family: Arial, sans-serif; background: #f5f6fa; color: #222; }
 
 .header {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 14px 24px; background: #958635; color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #3b71ca;
+  color: #fff;
 }
 .header a { color: #fff; text-decoration: none; }
 .logo { font-size: 20px; font-weight: bold; }
