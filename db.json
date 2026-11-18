@@ -1,0 +1,13 @@
+{
+  "hotels": [
+    {
+      "id": 1,
+      "title": "Sea View Hotel",
+      "description": "A calm hotel near the beach with sea view rooms.",
+      "latitude": 11.0168,
+      "longitude": 76.9558,
+      "price": 2500,
+      "image": ""
+    }
+  ]
+}
