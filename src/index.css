@@ -70,3 +70,67 @@ body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text)
   cursor: pointer;
 }
 .submit-btn:hover { background: var(--primary-dark); }
+
+
+.page-title { margin-bottom: 16px; }
+
+.hotel-list { display: flex; flex-direction: column; gap: 14px; }
+
+.hotel-card {
+  display: flex;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #f3d3e6;
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(224, 48, 158, 0.08);
+}
+.card-img { flex: 0 0 160px; }
+.card-img img, .no-img {
+  width: 160px; height: 120px; object-fit: cover; border-radius: 6px;
+}
+.no-img {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--primary-light); color: var(--primary);
+}
+.card-body { flex: 1; min-width: 0; }
+.card-title { color: var(--text); text-decoration: none; }
+.card-title:hover { color: var(--primary); }
+.card-desc { margin-top: 8px; color: #666; font-size: 14px; line-height: 1.5; }
+
+.card-side {
+  display: flex; flex-direction: column; align-items: flex-end;
+  justify-content: space-between; gap: 10px;
+}
+.card-price { font-size: 20px; font-weight: bold; }
+.card-actions { display: flex; gap: 8px; }
+
+.btn-edit, .btn-delete, .btn-cancel {
+  padding: 7px 14px; border-radius: 4px; border: 1px solid var(--primary);
+  font-size: 14px; cursor: pointer; text-decoration: none;
+}
+.btn-edit { background: var(--primary); color: #fff; }
+.btn-delete { background: #fff; color: var(--primary); }
+.btn-delete:hover { background: var(--primary-light); }
+.btn-cancel { background: #fff; color: #555; border-color: #ccc; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.modal { background: #fff; padding: 22px; border-radius: 8px; width: 90%; max-width: 380px; }
+.modal p { margin: 10px 0 18px; color: #555; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+.popup {
+  position: fixed; top: 20px; right: 20px; z-index: 60;
+  background: #1e8e5a; color: #fff; padding: 12px 18px;
+  border-radius: 6px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 640px) {
+  .hotel-card { flex-direction: column; }
+  .card-img, .card-img img, .no-img { width: 100%; flex-basis: auto; }
+  .card-img img, .no-img { height: 180px; }
+  .card-side { flex-direction: row; align-items: center; justify-content: space-between; }
+}
