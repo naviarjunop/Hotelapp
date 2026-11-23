@@ -134,3 +134,14 @@ body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text)
   .card-img img, .no-img { height: 180px; }
   .card-side { flex-direction: row; align-items: center; justify-content: space-between; }
 }
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+.modal { position: relative; z-index: 1; }
+
+.card-img { display: block; text-decoration: none; }
+.card-img img, .no-img { display: flex; }

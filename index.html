@@ -11,3 +11,18 @@
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
+<script>
+  function showError(text) {
+    var pre = document.createElement('pre');
+    pre.style.cssText = 'padding:20px;color:#b00020;white-space:pre-wrap';
+    pre.textContent = text;
+    document.body.innerHTML = '';
+    document.body.appendChild(pre);
+  }
+  window.addEventListener('error', function (e) {
+    showError(e.message + '\n' + (e.filename || '') + ':' + (e.lineno || ''));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    showError(String((e.reason && e.reason.stack) || e.reason));
+  });
+</script>

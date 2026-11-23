@@ -75,34 +75,40 @@ function HotelForm({ initialData = null, onSubmit, submitLabel = 'Save' }) {
 
   return (
     <form className="hotel-form" onSubmit={handleSubmit} noValidate>
-      <label>Image</label>
-      <input type="file" accept="image/*" onChange={handleImage} />
+      <label htmlFor="image">Image</label>
+      <input id="image" type="file" accept="image/*" onChange={handleImage} />
       {preview && <img src={preview} alt="Hotel preview" className="preview" />}
       {errors.image && <p className="error">{errors.image}</p>}
 
-      <label>Title</label>
-      <input name="title" value={values.title} onChange={handleChange} />
+      <label htmlFor="title">Title</label>
+      <input id="title" name="title" value={values.title} onChange={handleChange} />
       {errors.title && <p className="error">{errors.title}</p>}
 
-      <label>Description</label>
-      <textarea name="description" rows="4" value={values.description} onChange={handleChange} />
+      <label htmlFor="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="4"
+        value={values.description}
+        onChange={handleChange}
+      />
       {errors.description && <p className="error">{errors.description}</p>}
 
       <div className="row">
         <div>
-          <label>Latitude</label>
-          <input name="latitude" value={values.latitude} onChange={handleChange} />
+          <label htmlFor="latitude">Latitude</label>
+          <input id="latitude" name="latitude" value={values.latitude} onChange={handleChange} />
           {errors.latitude && <p className="error">{errors.latitude}</p>}
         </div>
         <div>
-          <label>Longitude</label>
-          <input name="longitude" value={values.longitude} onChange={handleChange} />
+          <label htmlFor="longitude">Longitude</label>
+          <input id="longitude" name="longitude" value={values.longitude} onChange={handleChange} />
           {errors.longitude && <p className="error">{errors.longitude}</p>}
         </div>
       </div>
 
-      <label>Price</label>
-      <input type="number" name="price" value={values.price} onChange={handleChange} />
+      <label htmlFor="price">Price</label>
+      <input id="price" type="number" name="price" value={values.price} onChange={handleChange} />
       {errors.price && <p className="error">{errors.price}</p>}
 
       <button type="submit" className="submit-btn">{submitLabel}</button>
