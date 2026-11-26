@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useDispatch, useSelector } from 'react-redux';
 import HotelCard from '../components/HotelCard';
 import ConfirmModal from '../components/ConfirmModal';
@@ -8,6 +9,7 @@ import Pagination from '../components/Pagination';
 import { fetchHotels, deleteHotel, clearMessage } from '../stores/hotelSlice';
 import { setSearch, setPriceRange, setPage, resetFilters } from '../stores/filterSlice';
 import { toApiParams } from '../services/hotelQuery';
+
 
 function HotelList() {
   const dispatch = useDispatch();
@@ -52,6 +54,15 @@ function HotelList() {
 
   return (
     <div>
+            <Helmet>
+        <title>Hotels | Hotel App</title>
+        <meta name="description" content="Browse, search and filter hotels by name and price." />
+      </Helmet>
+                <div className="hotel-list">
+            {list.map((hotel) => (
+              <HotelCard key={hotel.id} hotel={hotel} onDelete={setToDelete} />
+            ))}
+          </div>
       <h2 className="page-title">Hotels</h2>
 
       <div className="list-layout">
@@ -79,7 +90,7 @@ function HotelList() {
             {list.map((hotel) => (
               <HotelCard key={hotel.id} hotel={hotel} onDelete={setToDelete} />
             ))}
-          </div>
+          </div> 
 
           <Pagination page={filters.page} totalPages={totalPages} onPageChange={handlePage} />
         </section>
@@ -95,6 +106,7 @@ function HotelList() {
 
       <SuccessPopup message={popup} onClose={closePopup} />
     </div>
+          
   );
 }
 

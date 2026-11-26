@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import HotelForm from '../components/HotelForm';
+import { Helmet } from 'react-helmet-async';
 import {
   createHotel,
   updateHotel,
@@ -37,6 +38,13 @@ function HotelFormPage() {
 
   return (
     <div>
+      <Helmet>
+        <title>{isEdit ? 'Edit hotel | Hotel App' : 'Add hotel | Hotel App'}</title>
+        <meta name="description" content="Add or edit hotel details." />
+      </Helmet>
+
+      <h2>{isEdit ? 'Edit Hotel' : 'Add Hotel'}</h2>
+      ...
       <h2>{isEdit ? 'Edit Hotel' : 'Add Hotel'}</h2>
       {error && <p className="error">{error}</p>}
       <HotelForm
