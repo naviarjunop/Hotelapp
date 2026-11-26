@@ -134,14 +134,88 @@ body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text)
   .card-img img, .no-img { height: 180px; }
   .card-side { flex-direction: row; align-items: center; justify-content: space-between; }
 }
-.backdrop {
-  position: absolute;
-  inset: 0;
-  background: transparent;
-  border: none;
-  cursor: default;
+#root, .layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
-.modal { position: relative; z-index: 1; }
 
-.card-img { display: block; text-decoration: none; }
-.card-img img, .no-img { display: flex; }
+main {
+  flex: 1;
+  padding-bottom: 24px;
+}
+
+footer {
+  position: static;
+}
+.list-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.filter-panel {
+  background: #fff;
+  border: 1px solid #f3d3e6;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(224, 48, 158, 0.08);
+}
+.filter-panel h4 { margin-bottom: 8px; }
+.filter-panel label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
+.filter-panel input {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #e3c5d6;
+  border-radius: 4px;
+}
+.filter-panel input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+.price-row { display: flex; gap: 10px; }
+.price-row > div { flex: 1; }
+
+.apply-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 9px;
+  background: #fff;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.apply-btn:hover { background: var(--primary-light); }
+.clear-btn {
+  background: none;
+  border: none;
+  color: #777;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.result-count { margin-bottom: 12px; color: #555; }
+
+.pagination { display: flex; justify-content: center; gap: 6px; margin-top: 20px; }
+.pagination button {
+  min-width: 36px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #e3c5d6;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.pagination button:hover:not(:disabled) { background: var(--primary-light); }
+.pagination button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.pagination button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 800px) {
+  .list-layout { grid-template-columns: 1fr; }
+}
