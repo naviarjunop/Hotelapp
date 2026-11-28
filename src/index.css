@@ -9,6 +9,15 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url('./assets/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
 
 .header {
   display: flex;
@@ -284,4 +293,7 @@ button, .btn-edit, .btn-delete { min-height: 38px; }
 @media (min-width: 641px) and (max-width: 1024px) {
   .list-layout { grid-template-columns: 220px 1fr; }
   .detail-top { grid-template-columns: 300px 1fr; }
+}
+#root {
+  background: transparent;
 }
