@@ -29,6 +29,9 @@ export const fetchHotels = createAsyncThunk(
   async (params = {}, { rejectWithValue }) => {
     try {
       const res = await api.get('/hotels', { params });
+      if (!Array.isArray(res.data)) {
+        return rejectWithValue('The server did not return a hotel list. Check the API address.');
+      }
       return { items: res.data, total: Number(res.headers['x-total-count'] ?? res.data.length) };
     } catch (err) {
       return rejectWithValue(errorMessage(err));
